@@ -17,7 +17,7 @@ env:
 jobs:
   # use a single runner for these sequential steps
   check_status:
-    runs-on: macos-26-intel
+    runs-on: ubuntu-26.04
     name: Check status to decide whether to build
     permissions:
       contents: write
@@ -155,7 +155,7 @@ jobs:
   cancel_when_no_build:
     needs: check_status
     name: Cancel run when there is nothing to build
-    runs-on: macos-26-intel
+    runs-on: ubuntu-26.04
     permissions:
       actions: write
     if: |
@@ -234,21 +234,7 @@ jobs:
           # Add patches for customization of additional submodules by following the templates above, 
           # and make sure to specify the submodule by setting "--directory=(submodule_name)".
           # Several patches may be added per submodule.
-
-          # The lines below add the customizations listed using the CustomizationSelect script
-          # The "\" is a continuation character 
-          #   the line following a "\" should not be blank
-          /bin/bash -c "$(curl -fsSL \
-          https://raw.githubusercontent.com/loopandlearn/lnl-scripts/main/CustomizationSelect.sh)" \
-          future_carbs_4h \
-          override_sens \
-          now_line \
-          2hlollipop \
-          meal_days \
-          profiles 
-
-          # the final customization listed above CANNOT have a continuation character
-          # more customizations can be pasted after this line# Adding comments (#) may be useful to easily tell the individual patches apart.
+          # Adding comments (#) may be useful to easily tell the individual patches apart.
 
       # Patch Fastlane Match to not print tables
       - name: Patch Match Tables
@@ -259,21 +245,7 @@ jobs:
           else
             echo "table_printer.rb not found"
             exit 1
-          # The lines below add the customizations listed using the CustomizationSelect script
-          # The "\" is a continuation character 
-          #   the line following a "\" should not be blank
-          /bin/bash -c "$(curl -fsSL \
-          https://raw.githubusercontent.com/loopandlearn/lnl-scripts/main/CustomizationSelect.sh)" \
-          future_carbs_4h \
-          override_sens \
-          now_line \
-          2hlollipop \
-          meal_days \
-          profiles 
-
-          # the final customization listed above CANNOT have a continuation character
-          # more customizations can be pasted after this line# Adding comments (#) may be useful to easily tell the individual patches apart.
-
+          fi
 
       # Install project dependencies
       - name: Install Project Dependencies
